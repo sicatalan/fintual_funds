@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>FINTUAL – oh oh</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link href="/error.css" rel="stylesheet">
+  <link href='https://fonts.googleapis.com/css?family=Poppins:400,500' rel='stylesheet' type='text/css'>
+  <link rel="shortcut icon" href="/favicon.ico">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <script src="/packs/shared/cookies.c54137129780b57f2030.js" data-turbolinks-track="reload"></script>
+  <link rel="prefetch" href="https://widget.intercom.io/widget/ee20jij0">
+  <script>
+window.intercomSettings = {"app_id":"ee20jij0"};
+(function() {
+  var w = window;
+  var ic = w.Intercom;
+  if (/fintual-mobile-app/.test(navigator.userAgent)) {
+    return;
+  }
+
+  if (typeof ic === "function") {
+    ic('reattach_activator');
+    if (!!w.intercomSettings) {
+      ic('update', w.intercomSettings);
+    }
+    return;
+  }
+  const getLastUnreadCount = () => parseInt(w.fintual.getCookie('last_unread_count') || 0);
+  const setLastUnreadCount = unreadCount => w.fintual.setCookie('last_unread_count', unreadCount, 5);
+  const getRepeatedUnreadCount = () => parseInt(w.fintual.getCookie('repeated_unread_count') || 1);
+  const setRepeatedUnreadCount = repeatedUnreadCount => w.fintual.setCookie('repeated_unread_count', repeatedUnreadCount, 5);
+
+  var d = document;
+  var i = function() {
+    i.c(arguments)
+  };
+  i.q = [];
+  i.c = function(args) {
+    i.q.push(args)
+  };
+  w.Intercom = i;
+  w.Intercom('onUnreadCountChange', unreadCount => {
+    if (unreadCount === 0) {
+      return;
+    }
+
+    if(getLastUnreadCount() == unreadCount) {
+      if(getRepeatedUnreadCount() >= 2) {
+        return;
+      }
+
+      setRepeatedUnreadCount(getRepeatedUnreadCount() + 1);
+    } else {
+      setRepeatedUnreadCount(1);
+      setLastUnreadCount(unreadCount);
+    }
+  })
+  var l = function() {
+    var s = d.createElement('script');
+    s.type = 'text/javascript';
+    s.async = true;
+    s.src = 'https://widget.intercom.io/widget/ee20jij0';
+    s.setAttribute('data-turbolinks-eval', 'false');
+    d.head.appendChild(s);
+  };
+  if (w.attachEvent) {
+    w.attachEvent('turbolinks:load', l);
+  } else {
+    w.addEventListener('load', l, false);
+  }
+})()
+</script>
+
+
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a href="/" class="logo">
+        <svg width="130" height="22" class="fintual-logo" id="fintual-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1812 400">
+<path class="st0" fill="#282828" fill-rule="evenodd" clip-rule="evenodd" d="M4680.1 336V205.3h99.8v-50.1h-99.8V69.1h130.4V18.9H4624V336h56.1zM4862 84.9c17.9 0 31.9-14 31.9-32.1 0-18.5-14-32.1-31.9-32.1-17.4 0-32.3 13.6-32.3 32.1 0 18.1 14.9 32.1 32.3 32.1zm122.1 138.8V336h-53.4V121.1h53.4v34.1c11-26.7 44.6-38.7 66.7-38.7 55.2 0 86.1 36.4 86.1 99V336h-53.4V220.5c0-34.1-20.7-51.5-44.6-51.5-24.4 0-54.8 13.3-54.8 54.7zM5435 341.1c21.6 0 55.7-12 66.7-38.7V336h53.4V121.1h-53.4v112.3c0 41.9-30.4 55.2-54.8 55.2-23.9 0-44.6-17.5-44.6-52V121.1h-53.4v120.6c0 62.6 30.9 99.4 86.1 99.4zm338.6-34.1c-14.7 23-45.1 33.6-71.3 33.6-56.6 0-105.9-43.7-105.9-112.3 0-69 48.8-111.8 105.4-111.8 27.2 0 57.1 10.6 71.8 33.1v-28.5h53.4V336h-53.4v-29zm-66.9-16.5c-33.1 0-60.3-26.7-60.3-62.6 0-35.9 27.2-61.7 60.3-61.7 30.8 0 62.1 23.9 62.1 61.7 0 37.7-29.4 62.6-62.1 62.6zM5924 21.6V337h-53.4V35.9l53.4-14.3zM4889 336V121h-53.4v215h53.4zm417.9 1.8c-7.8 1.8-19.3 2.8-27.6 2.8-49.7 0-82.8-30.4-82.8-87.4v-83.4h-42.8V121h42.8V67.1l51.5-13.8V121h58.9v48.8H5248v82.4c0 28.5 17.5 40 42.3 40 5.5 0 11.5-.5 16.6-1.8v47.4z"/><circle class="st1" fill="#a0c8ff" cx="8532" cy="192" r="134"/><path class="st2" fill="#005ad6" d="M8532 192h-250v250c138.1 0 250-112 250-250z"/><path class="st3" fill="#003f96" d="M8496.2 321.1a248.7 248.7 0 0 0 35.9-129.1h-134c0 61.5 41.5 113.4 98.1 129.1z"/><path class="st0" fill="#282828" fill-rule="evenodd" clip-rule="evenodd" d="M568.1 356V225.3h99.8v-50.1h-99.8V89.1h130.4V38.9H512V356h56.1zM750 104.9c17.9 0 31.9-14 31.9-32.1 0-18.5-14-32.1-31.9-32.1-17.4 0-32.3 13.6-32.3 32.1 0 18.1 14.8 32.1 32.3 32.1zm122.1 138.8V356h-53.4V141.1h53.4v34.1c11-26.7 44.6-38.7 66.7-38.7 55.2 0 86.1 36.4 86.1 99V356h-53.4V240.5c0-34.1-20.7-51.5-44.6-51.5-24.4 0-54.8 13.3-54.8 54.7zM1323 361.1c21.6 0 55.7-12 66.7-38.7V356h53.4V141.1h-53.4v112.3c0 41.9-30.4 55.2-54.8 55.2-23.9 0-44.6-17.5-44.6-52V141.1h-53.4v120.6c0 62.6 30.8 99.4 86.1 99.4zm338.6-34.1c-14.7 23-45.1 33.6-71.3 33.6-56.6 0-105.9-43.7-105.9-112.3 0-69 48.8-111.8 105.4-111.8 27.2 0 57.1 10.6 71.8 33.1v-28.5h53.4V356h-53.4v-29zm-66.9-16.5c-33.1 0-60.3-26.7-60.3-62.6 0-35.9 27.2-61.7 60.3-61.7 30.8 0 62.1 23.9 62.1 61.7 0 37.7-29.4 62.6-62.1 62.6zM1812 41.6V357h-53.4V55.9l53.4-14.3zM777 356V141h-53.4v215H777zm417.8 1.8c-7.8 1.8-19.3 2.8-27.6 2.8-49.7 0-82.8-30.4-82.8-87.4v-83.4h-42.8V141h42.8V87.1l51.5-13.8V141h58.9v48.8h-58.9v82.4c0 28.5 17.5 40 42.3 40 5.5 0 11.5-.5 16.6-1.8v47.4z"/><circle class="st1" fill="#a0c8ff" cx="250" cy="142" r="134"/><path class="st2" fill="#005ad6" d="M250 142H0v250c138.1 0 250-112 250-250z"/><path class="st3" fill="#003f96" d="M214.2 271.1C236.9 233.4 250 189.2 250 142H116c.1 61.5 41.6 113.4 98.2 129.1z"/><path class="st4" fill="#f3f6fa" fill-rule="evenodd" clip-rule="evenodd" d="M2880.1 356V225.3h99.8v-50.1h-99.8V89.1h130.4V38.9H2824V356h56.1zM3062 104.9c17.9 0 31.9-14 31.9-32.1 0-18.5-14-32.1-31.9-32.1-17.4 0-32.3 13.6-32.3 32.1 0 18.1 14.8 32.1 32.3 32.1zm122.1 138.8V356h-53.4V141.1h53.4v34.1c11-26.7 44.6-38.7 66.7-38.7 55.2 0 86.1 36.4 86.1 99V356h-53.4V240.5c0-34.1-20.7-51.5-44.6-51.5-24.4 0-54.8 13.3-54.8 54.7zM3635 361.1c21.6 0 55.7-12 66.7-38.7V356h53.4V141.1h-53.4v112.3c0 41.9-30.4 55.2-54.8 55.2-23.9 0-44.6-17.5-44.6-52V141.1h-53.4v120.6c0 62.6 30.8 99.4 86.1 99.4zm338.6-34.1c-14.7 23-45.1 33.6-71.3 33.6-56.6 0-105.9-43.7-105.9-112.3 0-69 48.8-111.8 105.4-111.8 27.2 0 57.1 10.6 71.8 33.1v-28.5h53.4V356h-53.4v-29zm-66.9-16.5c-33.1 0-60.3-26.7-60.3-62.6 0-35.9 27.2-61.7 60.3-61.7 30.8 0 62.1 23.9 62.1 61.7 0 37.7-29.4 62.6-62.1 62.6zM4124 41.6V357h-53.4V55.9l53.4-14.3zM3089 356V141h-53.4v215h53.4zm417.8 1.8c-7.8 1.8-19.3 2.8-27.6 2.8-49.7 0-82.8-30.4-82.8-87.4v-83.4h-42.8V141h42.8V87.1l51.5-13.8V141h58.9v48.8h-58.9v82.4c0 28.5 17.5 40 42.3 40 5.5 0 11.5-.5 16.6-1.8v47.4z"/><circle class="st1" fill="#a0c8ff" cx="2562" cy="142" r="134"/><path class="st5" fill="#2979e8" d="M2562 142h-250v250c138.1 0 250-112 250-250z"/><path class="st6" fill="#f3f6fa" d="M2526.2 271.1a248.7 248.7 0 0 0 35.9-129.1h-134c0 61.5 41.5 113.4 98.1 129.1z"/><path class="st4" fill="#f3f6fa" fill-rule="evenodd" clip-rule="evenodd" d="M6480.1 336V205.3h99.8v-50.1h-99.8V69.1h130.4V18.9H6424V336h56.1zM6662 84.9c17.9 0 31.9-14 31.9-32.1 0-18.5-14-32.1-31.9-32.1-17.4 0-32.3 13.6-32.3 32.1 0 18.1 14.9 32.1 32.3 32.1zm122.1 138.8V336h-53.4V121.1h53.4v34.1c11-26.7 44.6-38.7 66.7-38.7 55.2 0 86.1 36.4 86.1 99V336h-53.4V220.5c0-34.1-20.7-51.5-44.6-51.5-24.4 0-54.8 13.3-54.8 54.7zM7235 341.1c21.6 0 55.7-12 66.7-38.7V336h53.4V121.1h-53.4v112.3c0 41.9-30.4 55.2-54.8 55.2-23.9 0-44.6-17.5-44.6-52V121.1h-53.4v120.6c0 62.6 30.9 99.4 86.1 99.4zm338.6-34.1c-14.7 23-45.1 33.6-71.3 33.6-56.6 0-105.9-43.7-105.9-112.3 0-69 48.8-111.8 105.4-111.8 27.2 0 57.1 10.6 71.8 33.1v-28.5h53.4V336h-53.4v-29zm-66.9-16.5c-33.1 0-60.3-26.7-60.3-62.6 0-35.9 27.2-61.7 60.3-61.7 30.8 0 62.1 23.9 62.1 61.7 0 37.7-29.4 62.6-62.1 62.6zM7724 21.6V337h-53.4V35.9l53.4-14.3zM6689 336V121h-53.4v215h53.4zm417.9 1.8c-7.8 1.8-19.3 2.8-27.6 2.8-49.7 0-82.8-30.4-82.8-87.4v-83.4h-42.8V121h42.8V67.1l51.5-13.8V121h58.9v48.8H7048v82.4c0 28.5 17.5 40 42.3 40 5.5 0 11.5-.5 16.6-1.8v47.4z"/><circle class="st1" fill="#a0c8ff" cx="9532" cy="192" r="134"/><path class="st5" fill="#2979e8" d="M9532 192h-250v250c138.1 0 250-112 250-250z"/><path class="st6" fill="#f3f6fa" d="M9496.2 321.1a248.7 248.7 0 0 0 35.9-129.1h-134c0 61.5 41.5 113.4 98.1 129.1z"/>
+</svg>
+
+      </a>
+      <a href="/" class="back-link">Inicio</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <h1>¡Oops! No pudimos encontrar la página</h1>
+<h2>Quizá escribiste mal la dirección o tienes un link malo o muy viejo.</h2>
+
+<img alt="Error" title="Error" class="big-image" src="/book.png" />
+
+      <a href="/" class="error-btn">Volver a fintual.com</a>
+    </div>
+  </main>
+</body>
+</html>
