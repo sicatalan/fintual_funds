@@ -45,6 +45,11 @@ RANGE_SHORTCUTS: List[Tuple[str, timedelta | None]] = [
     ("5 Años", timedelta(days=1825)),
     ("Máximo", None),
 ]
+SHORTCUT_LABELS = [label for label, _ in RANGE_SHORTCUTS] + ["Personalizado"]
+DEFAULT_RANGE_OPTION = "1 Día"
+DATE_PICKER_KEY = "date_picker_range"
+CUSTOM_RANGE_KEY = "custom_date_range"
+RANGE_OPTION_KEY = "horizon_choice"
 
 BASE_URL = "https://fintual.cl/api"
 ALT_THEME = alt.theme.get()
@@ -344,25 +349,58 @@ with controls_col2:
     min_picker_date = metadata.get("start_date") or (data_end_date - timedelta(days=365 * 5))
     default_start_candidate = data_end_date - timedelta(days=180)
     default_start = max(min_picker_date, default_start_candidate)
+    default_range = (default_start, data_end_date)
+    stored_custom_range = st.session_state.get(CUSTOM_RANGE_KEY, default_range)
+    st.session_state.setdefault(CUSTOM_RANGE_KEY, stored_custom_range)
+    current_range_option = st.session_state.get(RANGE_OPTION_KEY, DEFAULT_RANGE_OPTION)
+    if current_range_option not in SHORTCUT_LABELS:
+        current_range_option = DEFAULT_RANGE_OPTION
+        st.session_state[RANGE_OPTION_KEY] = DEFAULT_RANGE_OPTION
+
+range_option_index = SHORTCUT_LABELS.index(current_range_option)
+range_option = st.radio(
+    "Horizonte",
+    SHORTCUT_LABELS,
+    horizontal=True,
+    index=range_option_index,
+    key=RANGE_OPTION_KEY,
+)
+
+if range_option == "Personalizado":
+    picker_value = st.session_state.get(CUSTOM_RANGE_KEY, default_range)
     custom_dates = st.date_input(
         "Seleccionar fechas",
-        value=(default_start, data_end_date),
+        value=picker_value,
         min_value=min_picker_date,
         max_value=data_end_date,
         format="DD/MM/YYYY",
+        key=DATE_PICKER_KEY,
     )
     if isinstance(custom_dates, tuple):
         custom_range = custom_dates
     else:
-        custom_range = (custom_dates, data_end_date)
-
-shortcut_labels = [label for label, _ in RANGE_SHORTCUTS] + ["Personalizado"]
-range_option = st.radio("Horizonte", shortcut_labels, horizontal=True, index=0)
+        custom_range = (custom_dates, custom_dates)
+    st.session_state[CUSTOM_RANGE_KEY] = custom_range
+else:
+    custom_range = get_range_dates(
+        range_option,
+        data_end_date,
+        metadata,
+        st.session_state.get(CUSTOM_RANGE_KEY, default_range),
+    )
+    st.date_input(
+        "Seleccionar fechas",
+        value=custom_range,
+        min_value=min_picker_date,
+        max_value=data_end_date,
+        format="DD/MM/YYYY",
+        key="date_picker_preview",
+        disabled=True,
+    )
 
 start_date, end_date = get_range_dates(range_option, data_end_date, metadata, custom_range)
 if start_date > end_date:
     start_date, end_date = end_date - timedelta(days=30), end_date
-
 df = fetch_series(FINTUAL_FUNDS[fund_label]["id"], start_date, end_date)
 if range_option == "1 Día" and len(df) > 2:
     df = df.tail(2)
